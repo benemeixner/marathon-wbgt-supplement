@@ -270,7 +270,7 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
   </div>
 
   <p class="caption">
-    <strong>Supplementary Figure S1.</strong> Wet-bulb globe temperature (WBGT, °C) estimated from combinations of air temperature (°C, x-axis) and relative humidity (%, y-axis) using the proxy equation of Kakamu et al. (2017). The dashed white contour indicates the model-estimated optimal WBGT for elite marathon performance (13.3–13.7°C across the four outcome definitions), within which predicted performance was best; it can be hidden using the toggle above. Entering an air temperature or a relative humidity draws the corresponding reference line, and entering both marks their intersection with the resulting WBGT. Hover anywhere to inspect WBGT at any temperature–humidity combination. Note that this proxy does not account for globe temperature, wind speed, or shortwave radiation; actual WBGT may deviate from proxy estimates under conditions of high solar radiation or strong wind.
+    <strong>Supplementary Figure S1.</strong> Wet-bulb globe temperature (WBGT, °C) estimated from combinations of air temperature (°C, x-axis) and relative humidity (%, y-axis) using the proxy equation of Kakamu et al. (2017). The dashed white contour indicates the model-estimated optimal WBGT for elite marathon performance (12.8–13.6°C across the four outcome definitions), within which predicted performance was best; it can be hidden using the toggle above. Entering an air temperature or a relative humidity draws the corresponding reference line, and entering both marks their intersection with the resulting WBGT. Hover anywhere to inspect WBGT at any temperature–humidity combination. Note that this proxy does not account for globe temperature, wind speed, or shortwave radiation; actual WBGT may deviate from proxy estimates under conditions of high solar radiation or strong wind.
   </p>
 </div>
 
@@ -294,7 +294,7 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
   const WMIN = 5, WMAX = 38;
 
   // Optimum across the four outcome definitions (winner, podium, top-5, top-10).
-  const OPT_LO = 13.3, OPT_HI = 13.7;
+  const OPT_LO = 12.8, OPT_HI = 13.6;
   const OPT_MID = (OPT_LO + OPT_HI) / 2;
 
   const STOPS = [
@@ -334,7 +334,7 @@ canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
     }
     const rh = (lo + hi) / 2;
     // Bisection clamps to [0, 100], so a "solution" at either end may not actually reach
-    // the target: below about 8.9 C no humidity produces WBGT 13.5. Returning the clamp
+    // the target: below about 8.6 C no humidity produces WBGT 13.2. Returning the clamp
     // would draw a spurious flat contour along the top of the plot, so reject it.
     return Math.abs(computeWBGT(Ta, rh) - targetW) < 0.02 ? rh : null;
   }
